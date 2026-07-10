@@ -1,0 +1,221 @@
+/* =============================================================
+   TENONG MODERN HERITAGE — Global CSS
+   Sumber: DESIGN.md (Tenong Modern Heritage)
+   ============================================================= */
+
+/* ── Google Fonts Import ─────────────────────────────────────
+   Hanken Grotesk: display & body (100–900)
+   JetBrains Mono: numerik, label data, piutang ledger (400, 500)
+   ──────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Layer ──────────────────────────────────────────────
+   Override defaults dengan Tenong Heritage tokens
+   ──────────────────────────────────────────────────────────── */
+@layer base {
+    /* Page canvas: Level 0 — Warm Cream (#FAFAF9) */
+    html {
+        @apply bg-background-warm text-on-surface antialiased;
+        font-feature-settings: 'kern', 'liga', 'clig', 'calt';
+    }
+
+    body {
+        @apply font-sans bg-background-warm;
+    }
+
+    /* Headings: Hanken Grotesk, tight tracking */
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-sans font-bold tracking-tight;
+    }
+
+    /* Semua elemen numerik dalam tabel/data pakai JetBrains Mono */
+    .numeric, [data-numeric], td.mono, .mono {
+        @apply font-mono;
+    }
+}
+
+/* ── Component Layer ─────────────────────────────────────────
+   Reusable class utilities sesuai DESIGN.md component tokens
+   ──────────────────────────────────────────────────────────── */
+@layer components {
+
+    /* ── Cards (Level 1 Elevation) ─────────────────────────── */
+    /* DESIGN.md: Pure #FFFFFF, rounded-xl, shadow-card */
+    .card {
+        @apply bg-surface-card rounded-xl shadow-card border border-outline-v/30;
+    }
+
+    /* ── Buttons ────────────────────────────────────────────── */
+    /* Primary: Amber bg, white text, pill shape */
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2
+               rounded-full
+               bg-primary-container text-on-primary
+               font-sans font-semibold text-body-sm
+               px-5 py-2.5
+               transition-all duration-150
+               hover:brightness-110
+               active:scale-95 active:brightness-95
+               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:ring-offset-2;
+    }
+
+    /* Secondary: Stone bg, dark text, pill shape */
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2
+               rounded-full
+               bg-surface-highest text-on-surface
+               font-sans font-medium text-body-sm
+               px-5 py-2.5
+               border border-outline-v
+               transition-all duration-150
+               hover:bg-surface-high
+               active:scale-95
+               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline focus-visible:ring-offset-2;
+    }
+
+    /* Danger: For deactivate actions */
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2
+               rounded-full
+               bg-error/10 text-error
+               font-sans font-medium text-body-sm
+               px-5 py-2.5
+               border border-error/20
+               transition-all duration-150
+               hover:bg-error/20
+               active:scale-95;
+    }
+
+    /* Icon button (compact, circular) */
+    .btn-icon {
+        @apply inline-flex items-center justify-center
+               h-9 w-9 rounded-full
+               text-on-surface-v
+               transition-all duration-150
+               hover:bg-surface-highest hover:text-on-surface
+               active:scale-95;
+    }
+
+    /* ── Form Inputs ────────────────────────────────────────── */
+    /* DESIGN.md: rounded-xl (12px), height 3.5rem, body-lg text */
+    .input-field {
+        @apply block w-full
+               rounded-xl border border-outline-v
+               bg-surface-card text-on-surface
+               px-4 py-3
+               font-sans text-body-md
+               placeholder:text-outline
+               transition
+               focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/30;
+    }
+
+    .input-label {
+        @apply block font-sans font-medium text-body-sm text-on-surface-v mb-1.5;
+    }
+
+    /* ── Badges & Status Chips ──────────────────────────────── */
+    /* DESIGN.md: label-sm, 10% opacity bg, pill shape */
+    .badge {
+        @apply inline-flex items-center gap-1
+               rounded-full px-2.5 py-0.5
+               font-mono text-label-sm font-medium;
+    }
+
+    .badge-success {
+        @apply badge bg-status-success/10 text-tertiary;
+    }
+
+    .badge-warning {
+        @apply badge bg-status-warning/10 text-primary;
+    }
+
+    .badge-critical {
+        @apply badge bg-status-critical/10 text-error;
+    }
+
+    .badge-evaluation {
+        @apply badge bg-primary-container/15 text-on-primary-container;
+    }
+
+    .badge-inactive {
+        @apply badge bg-surface-highest text-on-surface-v;
+    }
+
+    /* ── Navigation ─────────────────────────────────────────── */
+    .nav-link-active {
+        @apply text-on-primary-container font-semibold border-b-2 border-primary-container;
+    }
+
+    /* ── Table Styles ───────────────────────────────────────── */
+    /* DESIGN.md Data Tables: Stone-50 header, 2% Amber hover */
+    .data-table {
+        @apply min-w-full divide-y divide-outline-v/20;
+    }
+
+    .data-table thead tr {
+        @apply bg-surface-low;
+    }
+
+    .data-table thead th {
+        @apply px-4 py-3 text-left font-mono text-label-sm text-on-surface-v uppercase tracking-wider;
+    }
+
+    .data-table tbody tr {
+        @apply bg-surface-card transition-colors duration-100;
+    }
+
+    .data-table tbody tr:hover {
+        /* DESIGN.md: 2% Amber tint row hover */
+        background-color: rgb(245 158 11 / 0.04);
+    }
+
+    .data-table tbody td {
+        @apply px-4 py-3 text-body-sm text-on-surface;
+    }
+
+    /* Numeric cells — JetBrains Mono */
+    .data-table tbody td.mono {
+        @apply font-mono text-label-md;
+    }
+
+    /* ── Flash Messages ─────────────────────────────────────── */
+    .flash-success {
+        @apply flex items-center gap-3 px-4 py-3
+               bg-tertiary/10 border border-tertiary/20 text-on-tertiary-container
+               text-body-sm rounded-xl animate-slide-up;
+    }
+
+    .flash-error {
+        @apply flex items-center gap-3 px-4 py-3
+               bg-error/10 border border-error/20 text-on-error-container
+               text-body-sm rounded-xl animate-slide-up;
+    }
+}
+
+/* ── Utilities Layer ─────────────────────────────────────────
+   Custom utility helpers
+   ──────────────────────────────────────────────────────────── */
+@layer utilities {
+    /* Readonly/calculated field visual cue (Sisa field) */
+    .field-readonly {
+        @apply bg-surface-high text-on-surface-v cursor-not-allowed pointer-events-none select-none;
+    }
+
+    /* Piutang accent (Buku Besar Piutang) */
+    .text-piutang {
+        color: #6366F1;
+    }
+    .bg-piutang {
+        background-color: #6366F1;
+    }
+    .border-piutang {
+        border-color: #6366F1;
+    }
+    .ring-piutang {
+        --tw-ring-color: rgb(99 102 241 / 0.30);
+    }
+}
